@@ -1,0 +1,28 @@
+docs/site/content/docs/agents/supported.mdx
+  s_40a4136928d2a5::t_7fbe4c44090749 67
+src/main/agent-hooks/README.md
+  s_40a4136928d2a5::t_7fbe4c44090749 65,108
+src/main/gigacode/workspace-trust.ts
+  s_40a4136928d2a5::t_dc371248401928 1-3,7,13,15,18,27-37,42,46-48,50,54,59
+src/main/gigacode/gigacode-config-dir.ts
+  s_40a4136928d2a5::t_840a63a26d45e5 4-7,12,15
+src/main/gigacode/workspace-trust.test.ts
+  s_40a4136928d2a5::t_e0bc7ad1adc353 61,63-66,68-73
+  s_40a4136928d2a5::t_fd4529d2f5e28f 29,38-39,50,57,62,67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5c0093cccf6a2ec3de1114ce43b5712bcee1993c",
+  "prompts": {},
+  "sessions": {
+    "s_40a4136928d2a5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ca883a26-2bdc-45bd-9295-4b2f75cd8bdc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Panchenko <arigatory@gmail.com>"
+    }
+  }
+}

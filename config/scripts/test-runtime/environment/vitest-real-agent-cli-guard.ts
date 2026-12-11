@@ -16,6 +16,7 @@ const AGENT_CLI_NAMES = [
   'cursor-agent',
   'droid',
   'gemini',
+  'gigacode',
   'goose',
   'grok',
   'kimi',

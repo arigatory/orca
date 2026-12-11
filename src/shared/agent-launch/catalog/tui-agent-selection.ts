@@ -63,6 +63,7 @@ export const TUI_AGENT_AUTO_PICK_ORDER = [
   'kimi',
   'mistral-vibe',
   'qwen-code',
+  'gigacode',
   'rovo',
   'hermes',
   'devin',

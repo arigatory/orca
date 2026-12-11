@@ -56,6 +56,7 @@ export type TuiAgentConfig = {
     | 'qoder'
     | 'qoder-cn'
     | 'qwen-code'
+    | 'gigacode'
     | 'kimi'
   /** Agent-specific signal that the composer is ready for paste, stronger than the default quiet-render window. */
   draftPasteReadySignal?: DraftPasteMarkerSignal

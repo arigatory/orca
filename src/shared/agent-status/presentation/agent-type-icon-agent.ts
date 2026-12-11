@@ -37,6 +37,7 @@ const ICONABLE_AGENT_TYPES: Record<TerminalAgent, true> = {
   kimi: true,
   'mistral-vibe': true,
   'qwen-code': true,
+  gigacode: true,
   rovo: true,
   hermes: true,
   openclaw: true,

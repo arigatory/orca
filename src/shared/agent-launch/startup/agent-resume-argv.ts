@@ -53,6 +53,8 @@ export function getAgentResumeArgv(
       return providerSession.key === 'session_id' ? ['qoderclicn', '--resume', id] : null
     case 'qwen-code':
       return providerSession.key === 'session_id' ? ['qwen', '--resume', id] : null
+    case 'gigacode':
+      return providerSession.key === 'session_id' ? ['gigacode', '--resume', id] : null
     case 'qoder':
       return providerSession.key === 'session_id' ? ['qodercli', '--resume', id] : null
     case 'gemini':

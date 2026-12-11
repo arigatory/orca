@@ -29,6 +29,7 @@ export function isNewTurnEvent(source: AgentHookSource, eventName: unknown): boo
   switch (source) {
     case 'qoder-cn':
     case 'qwen-code':
+    case 'gigacode':
     case 'qoder':
     case 'claude':
       // SessionStart is idle but must clear previous-session tool/prompt caches (STA-3386).
@@ -101,6 +102,7 @@ export function isTurnEndEvent(source: AgentHookSource, eventName: unknown): boo
     case 'qoder':
     case 'qoder-cn':
     case 'qwen-code':
+    case 'gigacode':
     case 'codebuddy':
     case 'kimi':
     case 'muse':
@@ -215,6 +217,7 @@ export function extractToolFields(
   switch (source) {
     case 'qoder-cn':
     case 'qwen-code':
+    case 'gigacode':
     case 'qoder':
     case 'claude':
     // Why: Kimi Code uses Claude's tool_name/tool_input payload fields verbatim.

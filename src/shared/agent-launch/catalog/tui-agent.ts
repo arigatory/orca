@@ -32,6 +32,7 @@ export type TuiAgent =
   | 'kimi'
   | 'mistral-vibe'
   | 'qwen-code'
+  | 'gigacode' // GigaCode (Sber, Qwen Code fork)
   | 'rovo' // Rovo Dev
   | 'hermes' // Hermes Agent
   | 'openclaw'

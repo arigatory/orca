@@ -146,6 +146,12 @@ export const SKILL_INSTALL_PROVIDERS = Object.freeze([
     workspaceSegments: null
   },
   {
+    id: 'gigacode',
+    displayName: 'GigaCode',
+    globalSegments: null,
+    workspaceSegments: null
+  },
+  {
     id: 'rovo',
     displayName: 'Rovo Dev',
     globalSegments: null,

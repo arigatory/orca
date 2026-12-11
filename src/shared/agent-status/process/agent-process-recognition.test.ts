@@ -9,7 +9,18 @@ it.each([
   ['pwsh -NoProfile -ExecutionPolicy Bypass -File C:\\bin\\claude.ps1', 'claude'],
   ['sh - /usr/local/bin/claude', 'claude'],
   ['bash -oe pipefail /usr/local/bin/claude', 'claude'],
-  ['python3 -I -c import hermes_bootstrap; hermes_bootstrap.main()', 'hermes']
+  ['python3 -I -c import hermes_bootstrap; hermes_bootstrap.main()', 'hermes'],
+  // GigaCode 26.11's bundled node: the launcher's cli-entry.js and its relaunched cli.js child.
+  [
+    '/Users/me/.local/opt/gigacode-cli/26.11.141/runtime/node/bin/node /Users/me/.local/opt/gigacode-cli/26.11.141/lib/cli-entry.js',
+    'gigacode'
+  ],
+  [
+    '/Users/me/.local/opt/gigacode-cli/26.11.141/runtime/node/bin/node --max-old-space-size=8192 --experimental-ffi --expose-gc /Users/me/.local/opt/gigacode-cli/26.11.141/lib/cli.js',
+    'gigacode'
+  ],
+  ['node C:\\Users\\me\\.gigacode\\app\\0a1b2c\\lib\\cli.js', 'gigacode'],
+  ['node /Users/me/src/gigacode-cli/lib/cli.js', null]
 ])('reads only the interpreter entrypoint of %s', (commandLine, agent) => {
   expect(recognizeAgentProcessFromCommandLine(commandLine)?.agent ?? null).toBe(agent)
 })

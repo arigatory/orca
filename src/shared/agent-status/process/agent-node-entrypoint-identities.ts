@@ -46,6 +46,13 @@ export const EXACT_NODE_ENTRYPOINT_IDENTITIES: readonly {
     agent: 'qwen-code',
     processName: 'qwen'
   },
+  // GigaCode (a Qwen fork) runs its bundled node on `<root>/lib/cli-entry.js`, which relaunches `lib/cli.js`.
+  // 26.11 installs to ~/.local/opt/gigacode-cli/<version>; the documented layout is ~/.gigacode/app/<digest>.
+  {
+    pattern: /(?:^|\/)(?:gigacode-cli\/[^/]+|\.gigacode\/app\/[^/]+)\/lib\/cli(?:-entry)?\.js$/,
+    agent: 'gigacode',
+    processName: 'gigacode'
+  },
   // Why: Kimi Code's npm bin is a generic `dist/main.mjs`, and on Windows its process stays
   // node.exe instead of retitling to `kimi-code`, so only the package path identifies it.
   {

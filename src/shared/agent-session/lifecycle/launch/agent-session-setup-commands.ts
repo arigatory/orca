@@ -111,6 +111,8 @@ export const AGENT_SESSION_SETUP_COMMANDS = [
     windowsInstallScript:
       'https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/install-qwen-standalone.ps1'
   },
+  // GigaCode ships as an offline installer archive; `/auth` in its CLI connects a provider.
+  { agent: 'gigacode', loginCommand: ['gigacode'], slashCommand: '/auth' },
   // `cline auth` signs in to Cline or connects another provider.
   { agent: 'cline', loginCommand: ['cline', 'auth'], installCommand: 'npm install -g cline' },
   {

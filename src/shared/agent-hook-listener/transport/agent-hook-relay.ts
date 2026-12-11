@@ -18,6 +18,7 @@ const AGENT_HOOK_SOURCES = [
   'qoder',
   'qoder-cn',
   'qwen-code',
+  'gigacode',
   'codebuddy',
   'gemini',
   'antigravity',

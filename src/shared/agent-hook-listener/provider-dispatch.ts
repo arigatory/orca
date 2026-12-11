@@ -219,9 +219,10 @@ export function normalizeProviderEvent(input: {
         hookPayload
       )
       break
-    case 'qwen-code': {
+    case 'qwen-code':
+    case 'gigacode': {
       const normalized = normalizeClaudeEvent(state, eventName, promptText, paneKey, hookPayload)
-      payload = normalized ? { ...normalized, agentType: 'qwen-code' } : null
+      payload = normalized ? { ...normalized, agentType: source } : null
       break
     }
     case 'qoder':

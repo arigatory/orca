@@ -29,6 +29,7 @@ export const TUI_AGENT_FAVICON_DOMAINS: Partial<Record<TuiAgent, string>> = {
   kimi: 'moonshot.cn',
   'mistral-vibe': 'mistral.ai',
   'qwen-code': 'qwenlm.github.io',
+  gigacode: 'gigacode.ru',
   rovo: 'atlassian.com',
   hermes: 'nousresearch.com',
   devin: 'devin.ai',

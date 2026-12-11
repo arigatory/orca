@@ -3,6 +3,7 @@ import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { markQoderWorkspaceTrusted } from '../../qoder/workspace-trust'
 import { markQwenWorkspaceTrusted } from '../../qwen-code/workspace-trust'
+import { markGigacodeWorkspaceTrusted } from '../../gigacode/workspace-trust'
 import {
   type AgentTrustPreset,
   markAntigravityWorkspaceTrusted,
@@ -34,7 +35,7 @@ export type WorkspaceTrustHost = {
   guestWorkspacePath?: string
   /** KIMI_CODE_HOME for the launched Kimi; unset means `<agentHome>/.kimi-code`. */
   kimiHome?: string
-  /** The launched agent's env, for agents whose config root an env var moves (Qwen). */
+  /** The launched agent's env, for agents whose config root an env var moves (Qwen, GigaCode). */
   agentEnv?: Record<string, string | undefined>
   deadlineMs: number
 }
@@ -55,6 +56,8 @@ export const AGENT_TRUST_INHERITS_FROM_A_HOME: Record<AgentTrustPreset, boolean>
   qoder: true,
   'qoder-cn': true,
   'qwen-code': true,
+  // TRUST_FOLDER rules cover descendants.
+  gigacode: true,
   antigravity: false,
   kimi: false
 }
@@ -71,6 +74,7 @@ export const AGENT_TRUST_KEYED_BY_START_FOLDER: Record<AgentTrustPreset, boolean
   qoder: false,
   'qoder-cn': false,
   'qwen-code': false,
+  gigacode: false,
   antigravity: false,
   kimi: true
 }
@@ -122,6 +126,8 @@ async function writePreset(
       return markQoderWorkspaceTrusted(storedPath, host.agentHome)
     case 'qwen-code':
       return markQwenWorkspaceTrusted(storedPath, host.agentEnv ?? {}, host.agentHome)
+    case 'gigacode':
+      return markGigacodeWorkspaceTrusted(storedPath, host.agentEnv ?? {}, host.agentHome)
     case 'antigravity':
       return markAntigravityWorkspaceTrusted(storedPath, host.agentHome, host.guestWorkspacePath)
     case 'kimi':

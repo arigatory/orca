@@ -17,6 +17,7 @@ export const RESUMABLE_TUI_AGENTS = [
   'qoder',
   'qoder-cn',
   'qwen-code',
+  'gigacode',
   'gemini',
   'antigravity',
   'opencode',
@@ -205,6 +206,7 @@ export function extractAgentProviderSession(
     // Capture transcript_path: recent Claude filenames differ from hook session_id, defeating ID-based globs.
     case 'qoder-cn':
     case 'qwen-code':
+    case 'gigacode':
     case 'qoder':
     case 'codebuddy':
     case 'claude':

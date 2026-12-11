@@ -117,6 +117,13 @@ export function secondaryAgentCatalogEntries(): AgentCatalogEntry[] {
       homepageUrl: 'https://github.com/QwenLM/qwen-code'
     },
     {
+      id: 'gigacode',
+      label: translate('auto.lib.agent.catalog.gigacode_label', 'GigaCode'),
+      cmd: 'gigacode',
+      searchAliases: ['giga', 'sber'],
+      homepageUrl: 'https://gitverse.ru/SBER/GigaCode'
+    },
+    {
       id: 'rovo',
       label: translate('auto.lib.agent.catalog.4e63c7b956', 'Rovo Dev'),
       // Why: seeds the full-command override, so it must be the launch command, not `acli`.

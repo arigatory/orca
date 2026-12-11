@@ -2145,7 +2145,8 @@
           "qoder_label": "Qoder CLI",
           "opencode2_label": "OpenCode 2",
           "qoder_cn_label": "Qoder CLI China",
-          "minimax_code_label": "MiniMax Code"
+          "minimax_code_label": "MiniMax Code",
+          "gigacode_label": "GigaCode"
         },
         "skill": {
           "cli": {

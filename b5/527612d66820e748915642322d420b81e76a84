@@ -1,0 +1,120 @@
+src/main/agent-hooks/installation/remote-managed-hook-installers.ts
+  s_40a4136928d2a5::t_c75254f2c0affe 3,75
+src/shared/agent-launch/catalog/tui-agent-display-names.ts
+  s_40a4136928d2a5::t_8476f3accffb06 46
+src/shared/agent-status/presentation/agent-type-icon-agent.ts
+  s_40a4136928d2a5::t_8476f3accffb06 40
+src/renderer/src/i18n/locales/ko.json
+  s_40a4136928d2a5::t_8dd7d52a006540 2108-2109
+src/shared/agent-launch/catalog/tui-agent.ts
+  s_40a4136928d2a5::t_8476f3accffb06 35
+src/renderer/src/i18n/locales/en.json
+  s_40a4136928d2a5::t_8dd7d52a006540 3495-3496
+src/renderer/src/lib/agent-catalog/agent-catalog-entries-secondary.ts
+  s_40a4136928d2a5::t_8dd7d52a006540 120-125
+  s_40a4136928d2a5::t_76dde71638cfe1 119
+src/renderer/src/i18n/locales/fr.json
+  s_40a4136928d2a5::t_8dd7d52a006540 2564-2565
+src/shared/skills/installation/skills-cli-agent-keys.ts
+  s_40a4136928d2a5::t_8476f3accffb06 42-43
+src/shared/telemetry/schemas/telemetry-property-schemas.ts
+  s_40a4136928d2a5::t_8476f3accffb06 47
+src/renderer/src/i18n/locales/tr.json
+  s_40a4136928d2a5::t_8dd7d52a006540 2868-2869
+src/renderer/src/i18n/locales/zh-Hant.json
+  s_40a4136928d2a5::t_8dd7d52a006540 2812-2813
+src/shared/agent-status/process/agent-node-entrypoint-identities.ts
+  s_40a4136928d2a5::t_287ebe020ba78f 49-55
+src/shared/agent-hook-listener/configuration/agent-hook-types.ts
+  s_40a4136928d2a5::t_8476f3accffb06 10
+src/shared/agent-session/lifecycle/launch/agent-session-setup-commands.ts
+  s_40a4136928d2a5::t_aef9374fe41a02 114-115
+src/shared/agent-launch/catalog/tui-agent-selection.ts
+  s_40a4136928d2a5::t_8476f3accffb06 66
+src/shared/agent-hook-listener/provider-dispatch.ts
+  s_40a4136928d2a5::t_95bd1e91f9a645 222-223,225
+src/shared/skills/installation/skill-install-providers.ts
+  s_40a4136928d2a5::t_1a3595744431a0 149-153
+  s_40a4136928d2a5::t_7ecdf48eb6adda 148
+src/shared/agent-status/identity/agent-kind.ts
+  s_40a4136928d2a5::t_8476f3accffb06 43
+src/shared/agent-hook-listener/source-routing.ts
+  s_40a4136928d2a5::t_8476f3accffb06 9
+src/renderer/src/i18n/locales/ru.json
+  s_40a4136928d2a5::t_8dd7d52a006540 3323-3324
+src/renderer/src/i18n/locales/zh.json
+  s_40a4136928d2a5::t_8dd7d52a006540 2101-2102
+src/shared/agent-launch/startup/agent-resume-argv.ts
+  s_40a4136928d2a5::t_239b25ad9414c2 56-57
+src/shared/agent-status/process/agent-process-recognition.test.ts
+  s_40a4136928d2a5::t_4246de2b87ee70 12-23
+config/scripts/test-runtime/environment/vitest-real-agent-cli-guard.ts
+  s_40a4136928d2a5::t_aaa806bf1efbb1 19
+src/main/gigacode/workspace-trust.ts
+  s_40a4136928d2a5::t_3c16149a20ef59 1-55
+src/renderer/src/runtime/hosted-terminals/creation/agent-launch/agent-resume-host-authority-capability.ts
+  s_40a4136928d2a5::t_239b25ad9414c2 9,32
+mobile/src/components/icons/mobile-agent-icon-assets.ts
+  s_40a4136928d2a5::t_8476f3accffb06 39
+src/main/gigacode/workspace-trust.test.ts
+  s_40a4136928d2a5::t_a80cadde27d5bc 1-52
+  s_40a4136928d2a5::t_ddf0d92cc7b9de 53-60
+src/main/agent-launch/trust/execution-host-workspace-trust.ts
+  s_40a4136928d2a5::t_c75254f2c0affe 6,38,59-60,77,129-130
+src/main/claude/hooks/hook-settings.ts
+  s_40a4136928d2a5::t_62531efa156002 26-29,37-38
+src/main/agent-hooks/installation/managed-agent-hook-registry.ts
+  s_40a4136928d2a5::t_c75254f2c0affe 3,66,94,119,150
+src/renderer/src/components/agent/icons/agent-favicon-assets.ts
+  s_40a4136928d2a5::t_dd8f78e2eb5067 25,63
+src/shared/agent-launch/catalog/tui-agent-config.ts
+  s_40a4136928d2a5::t_ccd9fd2d705e8e 55-56
+  s_40a4136928d2a5::t_540de52b238814 266-267
+src/main/gigacode/hook-service.ts
+  s_40a4136928d2a5::t_7257b6cf8e67f7 1-29
+src/shared/agent-launch/catalog/tui-agent-config-types.ts
+  s_40a4136928d2a5::t_8476f3accffb06 59
+src/main/gigacode/gigacode-config-dir.ts
+  s_40a4136928d2a5::t_d40ad6487826bd 1-4,9-26
+  s_40a4136928d2a5::t_ccd9fd2d705e8e 5-8
+src/renderer/src/i18n/locales/ja.json
+  s_40a4136928d2a5::t_8dd7d52a006540 2098-2099
+src/renderer/src/i18n/locales/pt.json
+  s_40a4136928d2a5::t_8dd7d52a006540 3982-3983
+src/shared/agent-session/lifecycle/agent-session-resume.ts
+  s_40a4136928d2a5::t_95bd1e91f9a645 20,209
+src/renderer/src/i18n/locales/de.json
+  s_40a4136928d2a5::t_8dd7d52a006540 2866-2867
+src/main/claude/hooks/claude-compatible-hook-names.ts
+  s_40a4136928d2a5::t_62531efa156002 1-18
+src/shared/agent-launch/catalog/tui-agent-favicon-domains.ts
+  s_40a4136928d2a5::t_8dd7d52a006540 32
+src/shared/agent-session/lifecycle/resume/agent-session-resume-runtime-capabilities.ts
+  s_40a4136928d2a5::t_239b25ad9414c2 18-19,39
+src/shared/agent-hook-listener/transport/agent-hook-relay.ts
+  s_40a4136928d2a5::t_8476f3accffb06 21
+src/renderer/src/i18n/locales/es.json
+  s_40a4136928d2a5::t_8dd7d52a006540 2148-2149
+mobile/src/test-support/mobile-agent-icon-assets-node.ts
+  s_40a4136928d2a5::t_a4dbd43eaf8174 45-46
+src/shared/agent-hook-listener/provider-event-routing.ts
+  s_40a4136928d2a5::t_95bd1e91f9a645 32,105,220
+src/shared/shell/command-resolution/node-cli-command-resolution.ts
+  s_40a4136928d2a5::t_aef9374fe41a02 150-151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b5527612d66820e748915642322d420b81e76a84",
+  "prompts": {},
+  "sessions": {
+    "s_40a4136928d2a5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ca883a26-2bdc-45bd-9295-4b2f75cd8bdc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Panchenko <arigatory@gmail.com>"
+    }
+  }
+}

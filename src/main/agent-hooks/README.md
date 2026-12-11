@@ -62,6 +62,7 @@ terminal answered queries the way Orca does.
 | CodeBuddy (`codebuddy`)                                                          | installed package                   | hooks                      |
 | Jcode (`jcode`)                                                                  | installed binary 0.95.0             | hooks                      |
 | Qwen Code, Freebuff, DeepSeek (`dsh`)                                            | source                              | hooks (qwen-code, dsh)     |
+| GigaCode (`gigacode`)                                                            | installed package 26.11.141         | hooks                      |
 | Gemini, Antigravity, Copilot, Command Code, ZCode, OpenClaude, Mimo, Prime Agent | not checked                         | hooks / plugin / extension |
 
 ¹ Claude Code stops putting its `⠂`/`✳` status glyph in the window title once Orca answers the
@@ -104,7 +105,7 @@ proceeds as if Orca were not there. Every other script discards the reply, so fo
 | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | --------------------------------------------------- |
 | Claude Code (POSIX)                                                                                                           | PreToolUse, PostToolUse(Failure) | yes                                                 |
 | Claude Code (Windows `.cmd`)                                                                                                  | same                             | no: prints `{}` first; follow-up                    |
-| OpenClaude, Qoder, Qwen Code, CodeBuddy                                                                                       | same, via Claude's script        | no: their honoring of Claude's output is unverified |
+| OpenClaude, Qoder, Qwen Code, GigaCode, CodeBuddy                                                                             | same, via Claude's script        | no: their honoring of Claude's output is unverified |
 | Codex, Droid, Devin, Kimi, Muse, ZCode, DSH, Command Code, Copilot, Grok, Antigravity                                         | PreToolUse/PostToolUse           | no: reply discarded                                 |
 | Gemini (BeforeTool/AfterTool), Cursor (preToolUse, beforeShellExecution, …), Kiro, Jcode (pre_tool, posted in the background) | their own names                  | no                                                  |
 | Amp, Hermes (plugins)                                                                                                         | tool.call / pre_tool_call        | no: posts are not awaited for a decision            |

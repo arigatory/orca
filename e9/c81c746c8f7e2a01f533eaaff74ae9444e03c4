@@ -1,0 +1,19 @@
+.github/workflows/fork-windows-release.yml
+  s_83d3c5fed19d45::t_896b7e3e1e65fb 1-104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e9c81c746c8f7e2a01f533eaaff74ae9444e03c4",
+  "prompts": {},
+  "sessions": {
+    "s_83d3c5fed19d45": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a6a48b28-b0a3-488a-b66b-f026e5651c7f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ivan Panchenko <arigatory@gmail.com>"
+    }
+  }
+}

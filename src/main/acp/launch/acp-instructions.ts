@@ -227,6 +227,12 @@ export const deliverQwenCodeInstructions = givenEachStart(async ({ text, cwd }) 
   return {}
 })
 
+// GigaCode loads the folder's GIGACODE.md the way Qwen loads QWEN.md (file name read from 26.11.141).
+export const deliverGigaCodeInstructions = givenEachStart(async ({ text, cwd }) => {
+  await writeFolderContextFile(cwd, 'GIGACODE.md', 'GigaCode', text)
+  return {}
+})
+
 // Cline rebuilds its system prompt from the folder's rules at every start, reopens included
 // (checked live on 3.0.75); `.cline/rules` sits beside the user's own `.clinerules`.
 export const deliverClineInstructions = givenEachStart(async ({ text, cwd }) => {

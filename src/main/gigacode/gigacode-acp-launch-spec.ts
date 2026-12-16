@@ -8,6 +8,8 @@ import {
   resumeInvocationFromOptions,
   type StructuredAgentSessionHistory
 } from '../native-chat/conversation-adoption/structured-agent-cli-conversations'
+import { discardGigaCodeListingSession } from './gigacode-listing-session-discard'
+import { GIGACODE_TRANSCRIPT_IMPORT } from './gigacode-transcript-import'
 
 // Chats and terminals share GIGACODE_HOME's session store.
 const GIGACODE_SESSION_HISTORY: StructuredAgentSessionHistory = {
@@ -38,15 +40,19 @@ export const GIGACODE_LAUNCH_SPEC: AcpLaunchSpec = {
   ],
   // GigaCode enforces its own modes and ships no bypass mode, so its chats offer no Full access.
   permissionModeConfig: { values: { ask: 'default', 'accept-edits': 'auto-edit' } },
+  // Only a session lists the account's models. GigaCode cannot delete one over ACP, but a session
+  // that never took a prompt is not saved to its history, so the listing only clears its log.
   modelDiscovery: {
-    kind: 'unavailable',
-    reason: 'GigaCode lists its models only inside a session it cannot delete'
+    kind: 'session',
+    listingNamesConfiguredModel: false,
+    inPrivateFolder: true,
+    discardSession: discardGigaCodeListingSession
   },
   instructions: deliverGigaCodeInstructions,
   instructionsInWorkspace: true,
   compaction: true,
   compactionInstructions: true,
-  transcriptImport: null,
+  transcriptImport: GIGACODE_TRANSCRIPT_IMPORT,
   sessionHistory: GIGACODE_SESSION_HISTORY,
   // No session/delete: a naming task's session would land in the user's GigaCode history.
   keepsEverySession: true

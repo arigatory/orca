@@ -39,6 +39,8 @@ export function aiVaultSessionResumeInChatWorkspaceMatters(
     agent === 'droid' ||
     // DSH ACP's session/resume refuses a session saved in another folder.
     agent === 'dsh' ||
+    // GigaCode looks a session up in its cwd's own folder.
+    agent === 'gigacode' ||
     agent === 'grok' ||
     // Hermes moves a session into whatever folder loads it.
     agent === 'hermes' ||

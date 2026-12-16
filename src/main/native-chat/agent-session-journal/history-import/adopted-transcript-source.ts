@@ -100,7 +100,7 @@ export function adoptedTranscriptSourceObserver(input: {
       cwd = extractString(summary?.cwd)
     }
     if (
-      ((input.agent === 'pi' || input.agent === 'droid') &&
+      ((input.agent === 'pi' || input.agent === 'droid' || input.agent === 'gigacode') &&
         sessionIdFromFileName(input.filePath) !== sessionId) ||
       (input.agent === 'copilot' && basename(dirname(input.filePath)) !== sessionId)
     ) {
@@ -116,7 +116,8 @@ export function adoptedTranscriptSourceObserver(input: {
     if (!record) {
       return cwd !== null
     }
-    if (input.agent === 'claude') {
+    // Every Claude and GigaCode record names its session and folder.
+    if (input.agent === 'claude' || input.agent === 'gigacode') {
       sessionId = extractString(record.sessionId) ?? sessionId
       cwd ??= extractString(record.cwd)
     } else if (input.agent === 'codex' && record.type === 'session_meta' && !sawCodexMetadata) {
@@ -202,8 +203,8 @@ const ADOPTED_FOLDER_HEAD_BYTES = 16 * 1024 * 1024
 const ADOPTED_SUMMARY_BYTES = 1024 * 1024
 
 function folderCheckedTranscriptAgent(agent: AgentType) {
-  // Droid, Kimi, and DSH load a session only in the folder it was saved in.
-  if (agent === 'droid' || agent === 'kimi' || agent === 'dsh') {
+  // Droid, Kimi, DSH and GigaCode load a session only in the folder it was saved in.
+  if (agent === 'droid' || agent === 'kimi' || agent === 'dsh' || agent === 'gigacode') {
     return agent
   }
   const transcriptAgent = agent === 'pi' ? 'omp' : resolveNativeChatTranscriptAgent(agent)

@@ -1,0 +1,42 @@
+src/shared/agent-launch/permissions/agent-chat-permission-support.ts
+  s_5ba68339e465c9::t_9fb04d6564dcbb 33-37,64-65,105-107
+src/main/acp/launch/acp-instructions.ts
+  s_5ba68339e465c9::t_5afebc3c8b3284 230-235
+src/shared/agent-launch/permissions/agent-chat-permission-support.test.ts
+  s_5ba68339e465c9::t_e134743d74661f 38-39,43,60
+src/main/runtime/agent-session/naming/structured-chat-naming-runtime.ts
+  s_5ba68339e465c9::t_9fb04d6564dcbb 100-101
+src/shared/agent-status/presentation/agent-type-label.ts
+  s_5ba68339e465c9::t_e5498fb980a73c 13
+src/main/acp/launch/acp-launch-registry.ts
+  s_5ba68339e465c9::t_7e90086d92d66a 214-215
+  s_5ba68339e465c9::t_a51af809b550fc 48
+src/main/gigacode/gigacode-acp-launch-spec.ts
+  s_5ba68339e465c9::t_779947891b40ce 1-54
+src/shared/native-chat/input/commands/native-chat-agent-profiles.ts
+  s_5ba68339e465c9::t_9fb04d6564dcbb 163-165
+docs/site/content/docs/agents/native-chat.mdx
+  s_5ba68339e465c9::t_7644f4f455ef38 10,29
+docs/site/content/docs/agents/supported.mdx
+  s_5ba68339e465c9::t_fb274b6f36b69a 67
+src/main/bots/bot-session-instructions-each-start.test.ts
+  s_5ba68339e465c9::t_9fb04d6564dcbb 47-48
+src/shared/bots/bot-agents.ts
+  s_5ba68339e465c9::t_9fb04d6564dcbb 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6b4c72ee6b2e68aa44e01d78017320ae34da08b8",
+  "prompts": {},
+  "sessions": {
+    "s_5ba68339e465c9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d1d8d63-87ed-4161-b87a-a9f111ceb2a7",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Ivan Panchenko <arigatory@gmail.com>"
+    }
+  }
+}

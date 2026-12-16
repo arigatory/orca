@@ -31,7 +31,7 @@ Remote workspaces can browse local history, but resume actions only run from loc
 
 The view-options menu (next to the search box) controls which agents are scanned and how sessions are grouped:
 
-- **Agents** — toggle individual CLIs on or off (Claude, Codex, Muse Code, Hermes, Pi, OMP, Prime Agent, Cursor, Gemini, Antigravity, Rovo Dev, Copilot, OpenCode, Grok, OpenClaw, Devin, Droid, Kimi, Kiro, CodeBuddy, ZCode, Qoder). Disabled agents are skipped during the scan. Use **Select all** / **Clear** in the Agents header to flip every agent at once — **Clear** leaves none selected so you can turn on only the CLI you care about without unchecking a long list. An empty selection shows **No agents selected** instead of the usual empty-filter message.
+- **Agents** — toggle individual CLIs on or off (Claude, Codex, Muse Code, Hermes, Pi, OMP, Prime Agent, Cursor, Gemini, Antigravity, Rovo Dev, Copilot, OpenCode, Grok, OpenClaw, Devin, Droid, Kimi, Kiro, CodeBuddy, ZCode, Qoder, GigaCode). Disabled agents are skipped during the scan. Use **Select all** / **Clear** in the Agents header to flip every agent at once — **Clear** leaves none selected so you can turn on only the CLI you care about without unchecking a long list. An empty selection shows **No agents selected** instead of the usual empty-filter message.
 - **Group** — `Project`, `Folder` (one heading per `cwd`), or `Agent` (one heading per CLI).
 - **Hide empty sessions** — drop sessions with zero recorded messages.
 
@@ -62,7 +62,7 @@ Click a session row to open its details: working directory, branch, model, messa
 
 ## Where the transcripts come from
 
-Orca reads each agent's own on-disk session store — Codex's `~/.codex/sessions`, Claude's `~/.claude` history, Muse Code's `~/.local/share/muse/sessions`, Cursor's session log, OpenCode's legacy session files or `~/.local/share/opencode/opencode.db`, CodeBuddy's project transcripts under `.codebuddy/projects`, ZCode's stored transcripts, Qoder's `~/.qoder/projects` transcripts, and so on. There's nothing extra to enable; if the CLI writes a transcript, it shows up in the panel after the next scan. Use the **Refresh Session History** button in the header to rescan on demand.
+Orca reads each agent's own on-disk session store — Codex's `~/.codex/sessions`, Claude's `~/.claude` history, Muse Code's `~/.local/share/muse/sessions`, Cursor's session log, OpenCode's legacy session files or `~/.local/share/opencode/opencode.db`, CodeBuddy's project transcripts under `.codebuddy/projects`, ZCode's stored transcripts, Qoder's `~/.qoder/projects` transcripts, GigaCode's `~/.gigacode/projects` chats, and so on. There's nothing extra to enable; if the CLI writes a transcript, it shows up in the panel after the next scan. Use the **Refresh Session History** button in the header to rescan on demand.
 
 ## Next steps
 

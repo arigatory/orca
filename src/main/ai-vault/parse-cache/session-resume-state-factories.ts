@@ -1,6 +1,7 @@
 import { createQoderSessionResumeState } from '../scanners/qoder/session-scanner-qoder-parser'
 import { createAntigravitySessionResumeState } from '../scanners/antigravity/session-scanner-antigravity-parser'
 import { createDshSessionResumeState } from '../scanners/dsh/session-scanner-dsh-parser'
+import { createGigacodeSessionResumeState } from '../scanners/gigacode/session-scanner-gigacode-parser'
 import { createSnapshottableCodexResumeState } from '../scanners/codex/session-scanner-codex-resume-restore'
 import { createDroidSessionResumeState } from '../scanners/droid/session-scanner-droid-parser'
 import { createMessageGraphSessionResumeState } from '../scanners/session-scanner-graph-parsers'
@@ -55,6 +56,8 @@ export function resumableStateFactoryFor(
       return (messages) => createAntigravitySessionResumeState(candidate.file, messages)
     case 'dsh':
       return (messages) => createDshSessionResumeState(candidate.file, messages)
+    case 'gigacode':
+      return (messages) => createGigacodeSessionResumeState(candidate.file, messages)
     case 'grok':
       return grokAgentHostMetadataPath(candidate.file.path)
         ? (messages) => createCursorSessionResumeState(candidate.file, messages, 'grok')

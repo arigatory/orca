@@ -9,10 +9,9 @@ import {
   type StructuredAgentSessionHistory
 } from '../native-chat/conversation-adoption/structured-agent-cli-conversations'
 
-// Chats and terminals share GIGACODE_HOME's session store; Session History does not list GigaCode rows yet.
+// Chats and terminals share GIGACODE_HOME's session store.
 const GIGACODE_SESSION_HISTORY: StructuredAgentSessionHistory = {
-  rowAgents: [],
-  resumeAgents: ['gigacode'],
+  rowAgents: ['gigacode'],
   rowSessionId: (link) => link.handle.nativeId,
   parseResumeArgs: (args) =>
     resumeInvocationFromOptions(args, {

@@ -1,0 +1,52 @@
+src/main/ai-vault/scanners/gigacode/session-scanner-gigacode-parser.ts
+  s_5ba68339e465c9::t_fe89d2648fb609 1-28,30-128
+  s_5ba68339e465c9::t_1fcfe904361b86 29
+src/shared/ai-vault/contracts/ai-vault-types.ts
+  s_5ba68339e465c9::t_69e8c9d8e1fcc9 32-33,97-98
+docs/site/content/docs/agents/supported.mdx
+  s_5ba68339e465c9::t_02683fd9e428c3 67
+src/main/ai-vault/scanners/gigacode/session-scanner-gigacode-source.ts
+  s_5ba68339e465c9::t_ec18491e318d35 1-29
+src/main/gigacode/gigacode-acp-launch-spec.ts
+  s_5ba68339e465c9::t_1badf35c96d48c 12,14
+src/main/ai-vault/discovery/session-scanner-agent-sources.ts
+  s_5ba68339e465c9::t_1fcfe904361b86 26,288-289
+src/main/ai-vault/scanner-fixtures/session-scanner-test-fixtures.ts
+  s_5ba68339e465c9::t_1fcfe904361b86 81
+src/main/ai-vault/session-scanner-types.ts
+  s_5ba68339e465c9::t_1fcfe904361b86 70
+src/shared/ai-vault/resume/ai-vault-resume-command.ts
+  s_5ba68339e465c9::t_1fcfe904361b86 253
+docs/site/content/docs/agents/session-history.mdx
+  s_5ba68339e465c9::t_56507ab372b14f 34,65
+src/main/ai-vault/parsing/session-scanner-agent-parser.ts
+  s_5ba68339e465c9::t_1fcfe904361b86 25,189-190
+src/main/ai-vault/scope/session-scope-cwd.ts
+  s_5ba68339e465c9::t_1fcfe904361b86 155
+src/main/ai-vault-search/indexing/session-search-index-consumer.ts
+  s_5ba68339e465c9::t_1fcfe904361b86 49-50
+src/main/ai-vault/parse-cache/session-resume-state-factories.ts
+  s_5ba68339e465c9::t_1fcfe904361b86 4,59-60
+src/main/ai-vault/scanners/gigacode/session-scanner-gigacode-parser.test.ts
+  s_5ba68339e465c9::t_f3bd2f4074a105 1-113
+src/shared/ai-vault/session-display/ai-vault-session-log-resource.ts
+  s_5ba68339e465c9::t_1fcfe904361b86 78-79
+src/main/ai-vault/scan-service/session-scanner-service-env.ts
+  s_5ba68339e465c9::t_ca118e9fd7aab8 39-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9c130926855b3d37e27a661b093c5253d4d69897",
+  "prompts": {},
+  "sessions": {
+    "s_5ba68339e465c9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d1d8d63-87ed-4161-b87a-a9f111ceb2a7",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Ivan Panchenko <arigatory@gmail.com>"
+    }
+  }
+}

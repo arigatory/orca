@@ -1,4 +1,5 @@
 import { app } from 'electron'
+import { buildSupportsSelfUpdate, selfUpdateUnsupportedStatus } from '../self-update-build-support'
 import { isMacInstallRequested } from '../mac-install/updater-mac-install'
 import type { UpdateCheckOptions } from '../../../shared/updater/update-status-types'
 import type { ReleaseChannel } from '../../../shared/updater/release-channel'
@@ -24,8 +25,8 @@ export abstract class UpdaterMenuChecks extends UpdaterScheduling {
     ) {
       return
     }
-    if (!app.isPackaged) {
-      this.sendStatus({ state: 'not-available', userInitiated: true })
+    if (!buildSupportsSelfUpdate()) {
+      this.sendStatus(selfUpdateUnsupportedStatus())
       return
     }
     const team = this.getTeamUpdatePolicy?.()

@@ -1,4 +1,5 @@
 import { app } from 'electron'
+import { buildSupportsSelfUpdate } from '../self-update-build-support'
 import { translateMain } from '../../i18n/main-i18n'
 import { normalizeTagToVersion } from '../../../shared/updater/release-channel'
 import type { UpdateCheckOptions, UpdateStatus } from '../../../shared/updater/update-status-types'
@@ -20,11 +21,12 @@ export abstract class UpdaterRemoteStatus extends UpdaterNudge {
   }
 
   protected getRemoteServerUpdateSupport(): RemoteServerUpdateSupport {
-    if (!app.isPackaged) {
+    if (!buildSupportsSelfUpdate()) {
       return {
         installMode: this.updateInstallMode,
         automatic: false,
-        reason: 'unpackaged-build'
+        // A packaged build without self-update was built that way on purpose.
+        reason: app.isPackaged ? 'disabled-by-host-policy' : 'unpackaged-build'
       }
     }
     if (!this.autoUpdaterInitialized) {

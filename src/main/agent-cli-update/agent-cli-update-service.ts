@@ -20,6 +20,7 @@ import {
   type OwnAgentCli
 } from './agent-cli-own-install'
 import { latestAgentCliRelease } from './agent-cli-latest-release'
+import { isRestrictedNetworkBuild } from '../network/restricted-network-build'
 import { readModelsNeedingCliUpdate } from './agent-cli-model-requirements'
 import {
   agentCliUpdateDefinition,
@@ -168,7 +169,8 @@ export async function checkAgentCliUpdates(
   settings: AgentCliUpdateSettings,
   requested: readonly string[] = LEGACY_AGENT_CLI_UPDATE_AGENTS
 ): Promise<Required<AgentCliUpdateCheckResult>> {
-  if (settings.checkAgentCliUpdates === false) {
+  // A restricted-network build cannot reach the registries the latest versions come from.
+  if (settings.checkAgentCliUpdates === false || isRestrictedNetworkBuild()) {
     return { updates: [], current: [] }
   }
   const agents = [...new Set(requested)].filter(

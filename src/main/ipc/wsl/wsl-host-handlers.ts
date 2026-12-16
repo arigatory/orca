@@ -54,6 +54,7 @@ import {
 import { wslHostConnectOptions } from '../../wsl/host-lifecycle/wsl-host-connect-request'
 import { wireWslNodeRuntimePrefetch } from '../../wsl/execution/wsl-node-runtime-prefetch'
 import { isWslHostsSettingOn } from '../../../shared/remote-runtime/wsl-hosts/wsl-hosts-setting'
+import { isRestrictedNetworkBuild } from '../../network/restricted-network-build'
 import { wslHostRuntimeAccess } from './wsl-host-runtime-access'
 import {
   registerWslHostLaunchHandlers,
@@ -157,7 +158,9 @@ async function startService(args: WslHostHandlerArgs): Promise<WslHostService | 
   if (
     process.platform === 'win32' &&
     !(import.meta.env.MODE === 'e2e' && readFakeWslHostsConfig()) &&
-    created.hasServerFiles()
+    created.hasServerFiles() &&
+    // A first connect still downloads Node; only the unasked download is skipped.
+    !isRestrictedNetworkBuild()
   ) {
     wireWslNodeRuntimePrefetch({ store: args.store, userDataPath: args.getUserDataPath() })
   }

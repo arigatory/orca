@@ -1,6 +1,7 @@
 import { BrowserWindow, ipcMain } from 'electron'
 import type { IpcHandleRegistrar } from '../ipc/lazy-ipc-handle-group'
 import { STAR_NAG_INITIAL_THRESHOLD } from '../../shared/feature-education/star-nag/star-nag-threshold'
+import { isRestrictedNetworkBuild } from '../network/restricted-network-build'
 import { checkOrcaStarred } from '../github/client/fetch/orca-star'
 import type { Store } from '../persistence/loading-store/store'
 import type { StatsCollector } from '../stats/collector'
@@ -99,7 +100,8 @@ export class StarNagService {
     source: StarNagPromptSource,
     surface: StarNagSurface = 'card'
   ): Promise<boolean> {
-    if (this.promptVisible || this.evaluating) {
+    // A restricted-network build never asks GitHub about the star, so it never prompts for one.
+    if (isRestrictedNetworkBuild() || this.promptVisible || this.evaluating) {
       return false
     }
     this.setEvaluating(true)

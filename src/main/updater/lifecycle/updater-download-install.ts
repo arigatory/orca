@@ -1,4 +1,4 @@
-import { app } from 'electron'
+import { buildSupportsSelfUpdate } from '../self-update-build-support'
 import {
   beginMacUpdateDownload,
   deferMacQuitUntilInstallerReady,
@@ -171,7 +171,7 @@ export abstract class UpdaterDownloadInstall extends UpdaterRequiredRestart {
 
   private canDownloadAutomatically(version: string): boolean {
     return (
-      app.isPackaged &&
+      buildSupportsSelfUpdate() &&
       this.isAutomaticDownloadAndInstallEnabled() &&
       this.implicitInstallOnQuit &&
       this.automaticDownloadOfferVersion === version &&

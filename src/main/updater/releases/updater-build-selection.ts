@@ -1,4 +1,5 @@
 import { app } from 'electron'
+import { buildSupportsSelfUpdate, selfUpdateUnsupportedStatus } from '../self-update-build-support'
 import {
   getVersionChannel,
   hasDedicatedReleaseRepo,
@@ -99,8 +100,8 @@ export abstract class UpdaterBuildSelection extends UpdaterMenuChecks {
 
   /** Pin any published channel/tag, including deliberate downgrades that keep the daemon protocol. */
   protected async checkForPinnedBuild(channel: ReleaseChannel, tag: string): Promise<void> {
-    if (!app.isPackaged) {
-      this.sendStatus({ state: 'not-available', userInitiated: true })
+    if (!buildSupportsSelfUpdate()) {
+      this.sendStatus(selfUpdateUnsupportedStatus())
       return
     }
     // Enforce platform artifact availability in main; renderer-disabled options do not protect IPC.

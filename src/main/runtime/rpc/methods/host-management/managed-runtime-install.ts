@@ -20,6 +20,7 @@ import {
   structuredAgentHostAlternativeReady
 } from '../../../agent-session/launch/structured-agent-launch-support'
 import { isPathInsideOrEqual } from '../../../../../shared/file-access/cross-platform-path'
+import { isRestrictedNetworkBuild } from '../../../../network/restricted-network-build'
 import { defineMethod, defineStreamingMethod } from '../../core'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
@@ -252,7 +253,8 @@ function checkForUpdate(key: string): void {
 /** Keep Orca's own copies current without a client ever prompting: once after launch, then as they're used.
  *  Installs only add a release folder, so chats on the older one keep running it. */
 export function startManagedRuntimeAutoUpdates(): void {
-  if (autoUpdatesStarted) {
+  // A restricted-network build keeps the copies it has; installing one stays a user's action.
+  if (autoUpdatesStarted || isRestrictedNetworkBuild()) {
     return
   }
   autoUpdatesStarted = true

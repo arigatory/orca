@@ -9,3 +9,6 @@ declare const ORCA_DIAGNOSTICS_TOKEN_URL: string | null
 
 // Full commit the build was made from (`git rev-parse HEAD`); official skill installs pin to it.
 declare const ORCA_BUILD_COMMIT: string
+
+// True only in a build made with ORCA_RESTRICTED_NETWORK=1; read it through isRestrictedNetworkBuild().
+declare const ORCA_RESTRICTED_NETWORK: boolean

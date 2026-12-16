@@ -1,5 +1,6 @@
 import { app } from 'electron'
 import { checkOrcaStarred } from '../github/client/fetch/orca-star'
+import { isRestrictedNetworkBuild } from '../network/restricted-network-build'
 import type { Store } from '../persistence/loading-store/store'
 import type { StarNagPromptMode } from '../../shared/telemetry/star-nag-telemetry'
 
@@ -27,7 +28,8 @@ export class StarNagAgentValueMoment {
   }
 
   async prepare(): Promise<AgentValueMomentPreparation> {
-    if (this.wasConsumed() || this.deps.isEvaluating()) {
+    // A restricted-network build never asks GitHub about the star, so it never prompts for one.
+    if (isRestrictedNetworkBuild() || this.wasConsumed() || this.deps.isEvaluating()) {
       return { status: 'skipped' }
     }
     const ui = this.deps.store.getUI()

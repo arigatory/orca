@@ -1,5 +1,6 @@
 import { join } from 'node:path'
 import { readFetchResponseTextWithinLimit } from '../../shared/network/fetch-response-body'
+import { isRestrictedNetworkBuild } from '../network/restricted-network-build'
 import {
   readNodeFileSyncWithinLimit,
   readNodeFileWithinLimit
@@ -155,7 +156,7 @@ export class ReleaseAssetPolicyLiveUpdater<P extends { revision: number }> {
 
   async start(): Promise<void> {
     this.stop()
-    if (!this.deps.isPackaged) {
+    if (!this.deps.isPackaged || isRestrictedNetworkBuild()) {
       return
     }
     this.channel = releaseAssetPolicyChannelForAppVersion(this.deps.appVersion)

@@ -10,6 +10,7 @@ import {
   type RepoIcon
 } from '../../shared/repository/appearance/repo-icon'
 import { getRepoSlug } from '../github/client/fetch/repo-slug-upstream'
+import { isRestrictedNetworkBuild } from '../network/restricted-network-build'
 import {
   resolveFilesystemRouteForHost,
   resolveGitRouteForHost
@@ -41,7 +42,12 @@ function packageHomepageIcon(packageJson: unknown): RepoIcon | null {
     return null
   }
   const homepage = (packageJson as { homepage?: unknown }).homepage
-  if (typeof homepage !== 'string' || !shouldUseWebsiteFavicon(homepage)) {
+  // The favicon would come from Google's service, which a restricted-network build never calls.
+  if (
+    typeof homepage !== 'string' ||
+    !shouldUseWebsiteFavicon(homepage) ||
+    isRestrictedNetworkBuild()
+  ) {
     return null
   }
   const src = faviconUrlFromWebsite(homepage)

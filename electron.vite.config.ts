@@ -57,6 +57,10 @@ const ORCA_DIAGNOSTICS_TOKEN_URL_LITERAL =
     ? JSON.stringify(orcaDiagnosticsTokenUrl)
     : 'null'
 
+// A build for a network that blocks most of the internet sets ORCA_RESTRICTED_NETWORK=1; see src/main/network/restricted-network-build.ts.
+const ORCA_RESTRICTED_NETWORK_LITERAL =
+  process.env.ORCA_RESTRICTED_NETWORK === '1' ? 'true' : 'false'
+
 const DARK_BUILD_DEFINES = darkBuildDefinesWithFold()
 const LAYOUT_OWNER_FOLD_PLUGINS = layoutOwnerSwitchFoldPlugins()
 
@@ -233,6 +237,7 @@ export const electronViteConfig: UserConfig = {
       ORCA_POSTHOG_WRITE_KEY: ORCA_POSTHOG_WRITE_KEY_LITERAL,
       ORCA_DIAGNOSTICS_TOKEN_URL: ORCA_DIAGNOSTICS_TOKEN_URL_LITERAL,
       ORCA_BUILD_COMMIT: ORCA_BUILD_COMMIT_LITERAL,
+      ORCA_RESTRICTED_NETWORK: ORCA_RESTRICTED_NETWORK_LITERAL,
       ...DARK_BUILD_DEFINES
     },
     // @xterm/headless declares exports:null; point Vite directly at its published CJS main to permit inlining.

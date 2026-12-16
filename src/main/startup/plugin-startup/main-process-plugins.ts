@@ -1,5 +1,6 @@
 import { join } from 'node:path'
 import { PluginImageCache } from '../../plugins/media/plugin-image-cache'
+import { isRestrictedNetworkBuild } from '../../network/restricted-network-build'
 import { PLUGIN_IMAGE_SCHEME } from '../../../shared/plugins/images/plugin-image-url'
 import { getPluginDesktopFrameServices } from '../../plugins/panels/desktop-actions/plugin-frame-desktop-services'
 import { pluginHostVersion } from '../../../shared/plugins/installation/plugin-host-version'
@@ -58,6 +59,8 @@ export async function initializeMainProcessPlugins(core: DesktopCore, store: Sto
   }
   const pluginSystemStartupStartedAt = performance.now()
   const pluginsDataDir = getPluginsDataDir(app.getPath('userData'))
+  // The safety list, install counts and plugin updates come from orca.dev and GitHub.
+  const catalogServicesReachable = app.isPackaged && !isRestrictedNetworkBuild()
   core.pluginKillListService = new PluginKillListService({ pluginsDataDir })
   await core.pluginKillListService.initialize()
   const getPluginBlock = (key: string) =>
@@ -67,7 +70,7 @@ export async function initializeMainProcessPlugins(core: DesktopCore, store: Sto
     // Why packaged only (like the safety list): dev and e2e runs must not reach the network unasked.
     isFetchAllowed: () =>
       store.getSettings().pluginSystemEnabled === true &&
-      (app.isPackaged || process.env.ORCA_PLUGIN_INSTALL_STATS === '1')
+      (catalogServicesReachable || process.env.ORCA_PLUGIN_INSTALL_STATS === '1')
   })
   core.pluginInstallStatsService.onChanged(() => {
     for (const window of BrowserWindow.getAllWindows()) {
@@ -88,7 +91,9 @@ export async function initializeMainProcessPlugins(core: DesktopCore, store: Sto
   })
   core.ensurePluginMarketplaceServices = ensureMarketplaceServices
   const requestOfficialMarketplaceSeed = (): void => {
+    // Opening the marketplace still seeds it; a restricted-network build only skips the unasked fetch.
     if (
+      isRestrictedNetworkBuild() ||
       store.getSettings().pluginSystemEnabled !== true ||
       core.ensurePluginMarketplaceServices !== ensureMarketplaceServices
     ) {
@@ -159,7 +164,8 @@ export async function initializeMainProcessPlugins(core: DesktopCore, store: Sto
   core.pluginAutoUpdater = pluginAutoUpdater
   core.pluginUpdateReviewNotices = { take: () => pluginAutoUpdater.takeReviewNotices() }
   // Why packaged only (like the safety list): dev and e2e runs must not update fixtures unasked.
-  const autoUpdateScheduled = app.isPackaged || process.env.ORCA_PLUGIN_AUTO_UPDATE === '1'
+  const autoUpdateScheduled =
+    catalogServicesReachable || process.env.ORCA_PLUGIN_AUTO_UPDATE === '1'
   const syncPluginAutoUpdate = (runNow: boolean): void => {
     if (!autoUpdateScheduled) {
       return
@@ -200,14 +206,14 @@ export async function initializeMainProcessPlugins(core: DesktopCore, store: Sto
       requestBundledPluginBootstrap()
       requestOfficialMarketplaceSeed()
     }
-    if (app.isPackaged && updates.pluginSystemEnabled === true) {
+    if (catalogServicesReachable && updates.pluginSystemEnabled === true) {
       void core.pluginKillListService
         ?.refresh()
         .catch((error) =>
           console.warn('[plugins] failed to refresh plugin safety list; using cached state:', error)
         )
     }
-    if (app.isPackaged && updates.pluginSystemEnabled !== undefined) {
+    if (catalogServicesReachable && updates.pluginSystemEnabled !== undefined) {
       core.pluginKillListService?.syncPeriodicRefresh(updates.pluginSystemEnabled === true)
     }
     if (updates.pluginSystemEnabled !== undefined || updates.pluginUpdatePolicy !== undefined) {
@@ -236,7 +242,7 @@ export async function initializeMainProcessPlugins(core: DesktopCore, store: Sto
       setTimeout(() => syncPluginAutoUpdate(true), PLUGIN_AUTO_UPDATE_STARTUP_DELAY_MS).unref?.()
     })
     .catch((error) => console.warn('[plugins] failed to initialize plugin service:', error))
-  if (app.isPackaged && store.getSettings().pluginSystemEnabled === true) {
+  if (catalogServicesReachable && store.getSettings().pluginSystemEnabled === true) {
     void core.pluginKillListService
       .refresh()
       .catch((error) =>

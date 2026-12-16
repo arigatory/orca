@@ -1,0 +1,70 @@
+src/types/build-constants.d.ts
+  s_5ba68339e465c9::t_31bebf54efee24 12-14
+src/main/remote-policies/release-asset-policy-live-update.ts
+  s_5ba68339e465c9::t_61fc93a0e6f950 3
+  s_5ba68339e465c9::t_a91e641b300e41 159
+src/main/updater/lifecycle/updater-remote-status.ts
+  s_5ba68339e465c9::t_8bc7e8c5fda1cd 28-29
+  s_5ba68339e465c9::t_f7c965b29ffee5 2,24
+src/main/repository-icons/repo-icon-autodetect.ts
+  s_5ba68339e465c9::t_8bc7e8c5fda1cd 45-50
+  s_5ba68339e465c9::t_1048701128e5ca 13
+src/main/star-nag/service.ts
+  s_5ba68339e465c9::t_61fc93a0e6f950 4
+  s_5ba68339e465c9::t_dd475f8a07a606 103-104
+src/main/startup/plugin-startup/main-process-plugins.ts
+  s_5ba68339e465c9::t_a91e641b300e41 62-63,73,94,96,167-168,209,216,245
+  s_5ba68339e465c9::t_61fc93a0e6f950 3
+src/main/ipc/wsl/wsl-host-handlers.ts
+  s_5ba68339e465c9::t_228c9667225e03 161-163
+  s_5ba68339e465c9::t_61fc93a0e6f950 57
+src/main/updater/self-update-build-support.ts
+  s_5ba68339e465c9::t_61fc93a0e6f950 4
+  s_5ba68339e465c9::t_8bc7e8c5fda1cd 2-3,9-17
+  s_5ba68339e465c9::t_377ab9e3019666 1,5-8
+electron.vite.config.ts
+  s_5ba68339e465c9::t_3fd85c5648aa7a 61-62
+  s_5ba68339e465c9::t_61fc93a0e6f950 60
+  s_5ba68339e465c9::t_a46fe3110c7937 63,240
+src/main/runtime/agent-state-rules/agent-state-rules-live-update.ts
+  s_5ba68339e465c9::t_a91e641b300e41 117-120
+  s_5ba68339e465c9::t_61fc93a0e6f950 5
+src/main/updater/lifecycle/updater-menu-checks.ts
+  s_5ba68339e465c9::t_8bc7e8c5fda1cd 2,28-29
+src/main/updater/releases/updater-build-selection.ts
+  s_5ba68339e465c9::t_8bc7e8c5fda1cd 2,103-104
+src/main/star-nag/agent-value-moment.ts
+  s_5ba68339e465c9::t_e0b6be02599a68 3,31-32
+src/main/network/restricted-network-build.ts
+  s_5ba68339e465c9::t_aa97b17b353627 1-8
+src/main/runtime/rpc/methods/host-management/managed-runtime-install.ts
+  s_5ba68339e465c9::t_228c9667225e03 256-257
+  s_5ba68339e465c9::t_61fc93a0e6f950 23
+src/main/agent-cli-update/agent-cli-update-service.ts
+  s_5ba68339e465c9::t_61fc93a0e6f950 23
+  s_5ba68339e465c9::t_809c5eda75e03c 172-173
+src/main/updater/lifecycle/updater-download-install.ts
+  s_5ba68339e465c9::t_bfc40131c4982b 1,174
+src/main/updater/lifecycle/updater-scheduling.ts
+  s_5ba68339e465c9::t_841e2764cd966c 1,85
+src/main/updater/lifecycle/updater-setup.ts
+  s_5ba68339e465c9::t_8df5a5845d14de 2,198
+src/main/updater/nudges/updater-nudge.ts
+  s_5ba68339e465c9::t_b55bcbed3dc9d6 2,15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cd9863cfde44c20c4479fc394929918a389bf169",
+  "prompts": {},
+  "sessions": {
+    "s_5ba68339e465c9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9d1d8d63-87ed-4161-b87a-a9f111ceb2a7",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Ivan Panchenko <arigatory@gmail.com>"
+    }
+  }
+}

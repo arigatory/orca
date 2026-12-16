@@ -26,6 +26,8 @@ jobs:
     env:
       ORCA_BACKGROUND_LAUNCH: '1'
       NODE_OPTIONS: --max-old-space-size=4096
+      # The build runs on networks that block most of the internet: no update checks or other background requests.
+      ORCA_RESTRICTED_NETWORK: '1'
 
     steps:
       - name: Checkout
